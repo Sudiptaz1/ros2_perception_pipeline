@@ -1,0 +1,43 @@
+# Default parameters for the perception pipeline.
+# Load with:  --ros-args --params-file <path>/params.yaml
+
+camera_node:
+  ros__parameters:
+    source: "webcam"        # webcam | video | folder
+    device_index: 0
+    video_path: ""
+    image_dir: ""
+    fps: 30.0
+    frame_id: "camera"
+    width: 640
+    height: 480
+
+detector_node:
+  ros__parameters:
+    model: "yolov8n.pt"     # .pt | .onnx | .engine
+    device: "cpu"           # cpu | cuda | 0
+    conf_threshold: 0.45
+    imgsz: 640
+    publish_annotated: true
+
+safety_node:
+  ros__parameters:
+    stop_classes: ["person"]
+    conf_threshold: 0.50
+    min_area_frac: 0.05     # generic "big object ahead" fallback
+    roi_left: 0.25          # central corridor, normalised image x
+    roi_right: 0.75
+    detection_timeout: 0.5  # watchdog: older than this -> FAILSAFE
+    control_rate: 20.0
+    forward_speed: 0.20     # m/s commanded when corridor is clear
+    image_width: 640
+    image_height: 480
+
+lidar_obstacle_node:
+  ros__parameters:
+    x_min: 0.1
+    x_max: 1.5
+    y_abs: 0.4
+    z_min: -0.3
+    z_max: 1.0
+    min_points: 30

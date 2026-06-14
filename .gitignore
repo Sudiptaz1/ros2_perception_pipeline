@@ -1,0 +1,22 @@
+# ROS2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# model weights (don't commit large binaries)
+*.pt
+*.onnx
+*.engine
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
